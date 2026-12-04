@@ -1,0 +1,15 @@
+# Dépendances et artefacts générés
+node_modules/
+vendor/
+.env
+dist/
+.angular/
+*.zip
+*.log
+dom.html
+karma-results.xml
+test-stdout.txt
+test-stderr.txt
+backend/database/database.sqlite
+.DS_Store
+Thumbs.db

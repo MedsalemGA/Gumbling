@@ -1,0 +1,58 @@
+À : defiCGI.nuitdelinfo@gmail.com
+Objet : [Nuit de l'Info 2026 - Défi CGI « All in sur l'expérience utilisateur »] Le Musée des Paris Temporels • 2046
+
+Bonjour le jury CGI,
+
+Voici notre réalisation pour le défi « All in sur l'expérience utilisateur » (Ergonomie & Accessibilité) sur le sujet 2026 « Le musée des réussites de l'Humanité » :
+« Le Musée des Paris Temporels • 2046 ».
+
+1. OÙ EST LA FONCTIONNALITÉ ET COMMENT L'UTILISER (PARCOURS EN 5 ÉTAPES)
+L'interface complète de jeu est disponible dès la page d'accueil (http://localhost:4200/) :
+  1) Observer la carte-souvenir de la salle active (illustration SVG, rareté, n° de série, histoire).
+  2) Choisir sa mise en jetons fictifs « Souvenirs » (10, 25 ou All-In) dans la colonne centrale.
+  3) Choisir « Avant 2030 » ou « Après 2030 » puis cliquer sur « Valider le pari » — ou bien « Dénoncer l'hallucination » si les tics du n° de série trahissent un faux souvenir généré par l'IA.
+  4) Après une victoire, choisir « Quitte ou double » pour rejouer son gain ou « Carte suivante » ; toutes les 3 bonnes réponses, la Roulette des paradoxes 3D attribue un modificateur.
+  5) Consulter le panneau droit (changement de salle, bouton « Au hasard », « Vision croupier » explicable, journal de table), le bandeau inférieur « Collection » et le bouton « Ticket » (export PNG).
+
+2. LA MÉCANIQUE CASINO ET SA VALEUR
+- Aucun argent réel, aucune donnée personnelle : le visiteur démarre avec 100 jetons fictifs « Souvenirs ».
+- Sursis d'accessibilité : si le solde tombe à 0, il remonte automatiquement à 20 Souvenirs pour ne jamais bloquer la visite.
+- Valeur pédagogique : le pari transforme la visite en jeu d'esprit critique — on jauge sa confiance face aux affirmations et on apprend à repérer les hallucinations d'IA (gain ×2 lorsqu'un faux souvenir est démasqué).
+
+3. COMMENT L'IA INTERVIENT (100 % ALGORITHME MAISON, SANS API EXTERNE)
+Tout le moteur IA réside dans `frontend/src/app/services/croupier.ts` :
+- Estimation bayésienne Beta(1+V, 1+D) par salle, ajustée selon la difficulté.
+- Choix adaptatif de la prochaine carte non restaurée.
+- Génération de faux souvenirs par mixage de deux vraies cartes avec « tics » garantis :
+  * initiales du n° de série ≠ initiales des 2 premiers mots (> 3 lettres) du nom ;
+  * année du n° de série ≠ année affichée sur la carte.
+- Vision Croupier (XAI) : indice de risque bruité + barre de probabilité estimée.
+
+4. LISTE DES RÉFÉRENCES CASINO INTÉGRÉES
+- Jetons fictifs « Souvenirs » (avec pile de jetons 3D évoluant avec le solde et mention explicite « Aucun argent réel »)
+- Roulette des paradoxes en 3D (Double ou rien, Vision fugace, Filet temporel) toutes les 3 victoires
+- Mode « Quitte ou double » après une victoire
+- Mise « All-In »
+- Indice de risque « chaud/froid » en Vision Croupier
+- Pioche de cartes et dé temporel en 3D + cartes TCG 3D avec inclinaison, retournement et reflet holographique
+- Confettis et pluie de jetons dorés à chaque victoire / série / jackpot
+- Code Konami (↑↑↓↓←→←→BA) déclenchant un jackpot de +200 Souvenirs
+- Sons synthétisés Web Audio API (coupés par défaut, désactivés en mode sans animation)
+- Bouton « Salle au hasard »
+- Avatars thématiques (As du Futur, Dame de la Mémoire, Roi du Futur)
+- Effet brillant et bordure dorée sur les cartes légendaires
+- Page 404 thématisée (« Cette salle n'existe pas… vous avez tout perdu »)
+- Ticket de caisse temporel animé avec bords en dents de scie et export PNG
+
+5. ACCESSIBILITÉ & IDENTITÉ VISUELLE 2D/3D
+- Clavier complet, focus visible, piège de focus dans les modales, Échap pour fermer, annonces `aria-live`, modes « Sans animation » (et `prefers-reduced-motion`) et « Visite apaisée » (sans mise).
+- Three.js chargé en lazy-loading avec repli automatique CSS/SVG sans erreur si WebGL est absent.
+
+6. LANCEMENT RAPIDE
+- Automatique : `./start.sh` (macOS/Linux) ou `start.bat` (Windows).
+- Manuel :
+  * Backend : `cd backend && composer install && cp .env.example .env && php artisan key:generate && php artisan migrate:fresh --seed && php artisan serve`
+  * Frontend : `cd frontend && npm install && npm start` (ouvrir http://localhost:4200)
+
+Bien cordialement,
+L'équipe Musée 2046
